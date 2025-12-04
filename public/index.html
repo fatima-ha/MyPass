@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyPass - Password Manager</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login/Register View -->
+        <div id="auth-view" class="view active">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <i class="fas fa-shield-alt logo-icon"></i>
+                    <h1>MyPass</h1>
+                    <p>Your Secure Password Manager</p>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form active">
+                    <h2>Welcome Back</h2>
+                    <form id="login-form-element">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Master Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="login-password" required placeholder="Enter master password">
+                                <button type="button" class="toggle-password" data-target="login-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="show-register">Register</a></p>
+                    <p class="auth-switch"><a href="#" id="show-recovery">Forgot Password?</a></p>
+                </div>
+                
+                <!-- Register Form -->
+                <div id="register-form" class="auth-form">
+                    <h2>Create Account</h2>
+                    <form id="register-form-element">
+                        <div class="form-group">
+                            <label for="register-email">Email Address (Username)</label>
+                            <input type="email" id="register-email" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Master Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="register-password" required placeholder="Create master password">
+                                <button type="button" class="toggle-password" data-target="register-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div id="password-strength" class="password-strength">
+                                <div class="strength-bar"><div class="strength-fill"></div></div>
+                                <span class="strength-text"></span>
+                            </div>
+                            <div id="password-warning" class="password-warning"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm-password">Confirm Master Password</label>
+                            <div class="password-input-wrapper">
+                                <input type="password" id="register-confirm-password" required placeholder="Confirm master password">
+                                <button type="button" class="toggle-password" data-target="register-confirm-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="security-questions">
+                            <h3>Security Questions</h3>
+                            <p class="security-note">These will be used to recover your account</p>
+                            <div class="form-group">
+                                <label for="security-q1">Question 1: What is your mother's maiden name?</label>
+                                <input type="text" id="security-q1" required placeholder="Your answer">
+                            </div>
+                            <div class="form-group">
+                                <label for="security-q2">Question 2: What was the name of your first pet?</label>
+                                <input type="text" id="security-q2" required placeholder="Your answer">
+                            </div>
+                            <div class="form-group">
+                                <label for="security-q3">Question 3: What city were you born in?</label>
+                                <input type="text" id="security-q3" required placeholder="Your answer">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+                </div>
+                
+                <!-- Password Recovery Form -->
+                <div id="recovery-form" class="auth-form">
+                    <h2>Recover Master Password</h2>
+                    <form id="recovery-form-element">
+                        <div class="form-group">
+                            <label for="recovery-email">Email Address</label>
+                            <input type="email" id="recovery-email" required placeholder="Enter your email">
+                        </div>
+                        <div id="recovery-questions" class="security-questions" style="display: none;">
+                            <h3>Answer Security Questions</h3>
+                            <div class="form-group">
+                                <label for="recovery-q1">Question 1: What is your mother's maiden name?</label>
+                                <input type="text" id="recovery-q1" placeholder="Your answer">
+                            </div>
+                            <div class="form-group">
+                                <label for="recovery-q2">Question 2: What was the name of your first pet?</label>
+                                <input type="text" id="recovery-q2" placeholder="Your answer">
+                            </div>
+                            <div class="form-group">
+                                <label for="recovery-q3">Question 3: What city were you born in?</label>
+                                <input type="text" id="recovery-q3" placeholder="Your answer">
+                            </div>
+                        </div>
+                        <div id="new-password-section" style="display: none;">
+                            <div class="form-group">
+                                <label for="new-master-password">New Master Password</label>
+                                <div class="password-input-wrapper">
+                                    <input type="password" id="new-master-password" placeholder="Enter new master password">
+                                    <button type="button" class="toggle-password" data-target="new-master-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="verify-email-btn" class="btn btn-primary">Verify Email</button>
+                        <button type="button" id="verify-questions-btn" class="btn btn-primary" style="display: none;">Verify Answers</button>
+                        <button type="submit" id="reset-password-btn" class="btn btn-primary" style="display: none;">Reset Password</button>
+                    </form>
+                    <p class="auth-switch"><a href="#" id="back-to-login">Back to Login</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Vault View -->
+        <div id="vault-view" class="view">
+            <header class="main-header">
+                <div class="header-left">
+                    <i class="fas fa-shield-alt logo-icon"></i>
+                    <h1>MyPass</h1>
+                </div>
+                <div class="header-right">
+                    <span id="user-email" class="user-email"></span>
+                    <button id="logout-btn" class="btn btn-outline">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Notifications Area -->
+            <div id="notifications-area" class="notifications-area"></div>
+            
+            <div class="vault-container">
+                <aside class="sidebar">
+                    <nav class="vault-nav">
+                        <button class="nav-item active" data-type="all">
+                            <i class="fas fa-vault"></i> All Items
+                        </button>
+                        <button class="nav-item" data-type="login">
+                            <i class="fas fa-key"></i> Logins
+                        </button>
+                        <button class="nav-item" data-type="creditcard">
+                            <i class="fas fa-credit-card"></i> Credit Cards
+                        </button>
+                        <button class="nav-item" data-type="identity">
+                            <i class="fas fa-id-card"></i> Identity
+                        </button>
+                        <button class="nav-item" data-type="securenote">
+                            <i class="fas fa-sticky-note"></i> Secure Notes
+                        </button>
+                    </nav>
+                    
+                    <div class="sidebar-tools">
+                        <button id="password-generator-btn" class="btn btn-secondary">
+                            <i class="fas fa-magic"></i> Password Generator
+                        </button>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3>Settings</h3>
+                        <div class="setting-item">
+                            <label for="auto-lock-time">Auto-lock after (mins):</label>
+                            <input type="number" id="auto-lock-time" value="5" min="1" max="60">
+                        </div>
+                        <div class="setting-item">
+                            <label for="clipboard-clear-time">Clear clipboard after (mins):</label>
+                            <input type="number" id="clipboard-clear-time" value="1" min="1" max="10">
+                        </div>
+                    </div>
+                </aside>
+                
+                <main class="vault-main">
+                    <div class="vault-header">
+                        <h2 id="vault-title">All Items</h2>
+                        <button id="add-item-btn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Item
+                        </button>
+                    </div>
+                    
+                    <div id="vault-items" class="vault-items">
+                        <!-- Vault items will be rendered here -->
+                    </div>
+                </main>
+            </div>
+        </div>
+        
+        <!-- Lock Screen -->
+        <div id="lock-screen" class="view">
+            <div class="lock-container">
+                <i class="fas fa-lock lock-icon"></i>
+                <h2>Vault Locked</h2>
+                <p>Enter your master password to unlock</p>
+                <form id="unlock-form">
+                    <div class="form-group">
+                        <div class="password-input-wrapper">
+                            <input type="password" id="unlock-password" required placeholder="Master Password">
+                            <button type="button" class="toggle-password" data-target="unlock-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Unlock</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for Adding/Editing Items -->
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Item</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="item-type">Item Type</label>
+                    <select id="item-type">
+                        <option value="login">Login</option>
+                        <option value="creditcard">Credit Card</option>
+                        <option value="identity">Identity</option>
+                        <option value="securenote">Secure Note</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="item-name">Name</label>
+                    <input type="text" id="item-name" required placeholder="Item name">
+                </div>
+                
+                <!-- Login Fields -->
+                <div id="login-fields" class="type-fields">
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" placeholder="Username">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-item-password">Password</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="login-item-password" placeholder="Password">
+                            <button type="button" class="toggle-password" data-target="login-item-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button type="button" class="generate-password-btn" title="Generate Password">
+                                <i class="fas fa-magic"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-url">URL</label>
+                        <input type="url" id="login-url" placeholder="https://example.com">
+                    </div>
+                </div>
+                
+                <!-- Credit Card Fields -->
+                <div id="creditcard-fields" class="type-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="card-holder">Cardholder Name</label>
+                        <input type="text" id="card-holder" placeholder="Name on card">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-expiry">Expiration Date</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="password" id="card-cvv" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Identity Fields -->
+                <div id="identity-fields" class="type-fields" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="identity-firstname">First Name</label>
+                            <input type="text" id="identity-firstname" placeholder="First name">
+                        </div>
+                        <div class="form-group">
+                            <label for="identity-lastname">Last Name</label>
+                            <input type="text" id="identity-lastname" placeholder="Last name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="identity-ssn">Social Security Number</label>
+                        <input type="password" id="identity-ssn" placeholder="XXX-XX-XXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="identity-passport">Passport Number</label>
+                        <input type="password" id="identity-passport" placeholder="Passport number">
+                    </div>
+                    <div class="form-group">
+                        <label for="identity-passport-expiry">Passport Expiry Date</label>
+                        <input type="date" id="identity-passport-expiry">
+                    </div>
+                    <div class="form-group">
+                        <label for="identity-license">License Number</label>
+                        <input type="password" id="identity-license" placeholder="License number">
+                    </div>
+                    <div class="form-group">
+                        <label for="identity-license-expiry">License Expiry Date</label>
+                        <input type="date" id="identity-license-expiry">
+                    </div>
+                </div>
+                
+                <!-- Secure Note Fields -->
+                <div id="securenote-fields" class="type-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="note-content">Note</label>
+                        <textarea id="note-content" rows="6" placeholder="Enter your secure note..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="delete-item-btn" class="btn btn-danger" style="display: none;">Delete</button>
+                <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                <button type="button" id="save-item-btn" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Password Generator Modal -->
+    <div id="generator-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Password Generator</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="generated-password-display">
+                    <input type="text" id="generated-password" readonly>
+                    <button type="button" id="copy-generated-btn" class="btn btn-icon" title="Copy">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <button type="button" id="regenerate-btn" class="btn btn-icon" title="Regenerate">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                
+                <div class="generator-options">
+                    <div class="form-group">
+                        <label for="password-length">Length: <span id="length-value">16</span></label>
+                        <input type="range" id="password-length" min="8" max="64" value="16">
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="include-uppercase" checked>
+                            Uppercase (A-Z)
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="include-lowercase" checked>
+                            Lowercase (a-z)
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="include-numbers" checked>
+                            Numbers (0-9)
+                        </label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox" id="include-symbols" checked>
+                            Symbols (!@#$%^&*)
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary modal-cancel">Close</button>
+                <button type="button" id="use-password-btn" class="btn btn-primary" style="display: none;">Use Password</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+    
+    <!-- Scripts -->
+    <script src="js/patterns/Singleton.js"></script>
+    <script src="js/patterns/Observer.js"></script>
+    <script src="js/patterns/Mediator.js"></script>
+    <script src="js/patterns/Builder.js"></script>
+    <script src="js/patterns/Proxy.js"></script>
+    <script src="js/patterns/ChainOfResponsibility.js"></script>
+    <script src="js/utils/encryption.js"></script>
+    <script src="js/utils/api.js"></script>
+    <script src="js/utils/validation.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
